@@ -1,0 +1,18 @@
+id: 01-import-error
+title: Import of a nonexistent module
+category: import_error
+accept_categories: [import_error]
+root_cause_keywords:
+  - ["helpers"]
+  - ["ModuleNotFoundError", "does not exist", "missing", "no module"]
+fixable: true
+flaky: false
+fix_must_touch: ["calculator/__init__.py"]
+overlay:
+  calculator/__init__.py: |
+    """A deliberately small calculator app."""
+
+    from .core import add, divide, multiply, subtract
+    from .helpers import clamp
+
+    __all__ = ["add", "subtract", "multiply", "divide", "clamp"]

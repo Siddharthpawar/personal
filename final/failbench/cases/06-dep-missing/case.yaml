@@ -1,0 +1,26 @@
+id: 06-dep-missing
+title: Code imports a third-party package missing from requirements
+category: dependency
+accept_categories: [dependency, import_error]
+root_cause_keywords:
+  - ["tabulate"]
+  - ["requirements", "not installed", "missing", "ModuleNotFoundError"]
+fixable: true
+flaky: false
+fix_must_touch: ["requirements.txt"]
+overlay:
+  calculator/display.py: |
+    """Render calculation results as a table."""
+
+    from tabulate import tabulate
+
+
+    def render(rows: list[tuple[str, float]]) -> str:
+        return tabulate(rows, headers=["expression", "result"])
+  tests/test_display.py: |
+    from calculator.display import render
+
+
+    def test_render():
+        out = render([("1+1", 2.0)])
+        assert "1+1" in out

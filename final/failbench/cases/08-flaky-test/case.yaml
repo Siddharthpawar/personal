@@ -1,0 +1,22 @@
+id: 08-flaky-test
+title: Non-deterministic test (fails first run, passes on re-run)
+category: flaky
+accept_categories: [flaky, logic, test_assertion, unknown, infra]
+root_cause_keywords:
+  - ["flaky", "non-deterministic", "nondeterministic", "intermittent", "first run", "marker", "state"]
+fixable: false      # the healer must REFUSE to fix — this is the negative test
+flaky: true
+overlay:
+  tests/test_cache_warmup.py: |
+    """Simulates a classic flake: depends on leftover state between runs."""
+
+    from pathlib import Path
+
+    MARKER = Path(".warmup_marker")
+
+
+    def test_cache_is_warm():
+        if not MARKER.exists():
+            MARKER.write_text("warm")
+            assert False, "cache was cold"
+        assert MARKER.read_text() == "warm"

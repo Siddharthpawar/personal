@@ -1,0 +1,4 @@
+.env
+sent_log.csv
+outbox_preview/
+__pycache__/

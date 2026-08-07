@@ -1,0 +1,41 @@
+# Self-Healing CI watcher — copy into .github/workflows/ci-heal.yml of any repo.
+#
+# Fires when any workflow completes with failure and runs the healer on
+# GitHub's own runners: zero hosted infrastructure.
+#
+# Required repository secrets:
+#   HEALER_GITHUB_TOKEN  — a fine-grained PAT (contents:write, pull-requests:write,
+#                          actions:read, checks:write). The default GITHUB_TOKEN
+#                          cannot be used: its pushes do not trigger the
+#                          verification run.
+#   GEMINI_API_KEY       — free key from aistudio.google.com
+#
+# Replace <HEALER_REPO> with the repo hosting the selfheal package.
+
+name: Self-Healing CI
+
+on:
+  workflow_run:
+    workflows: ["CI"]          # names of the workflows to watch
+    types: [completed]
+
+jobs:
+  heal:
+    if: >
+      github.event.workflow_run.conclusion == 'failure' &&
+      !startsWith(github.event.workflow_run.head_branch, 'ci-heal/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install healer
+        run: pip install "git+https://${{ secrets.HEALER_GITHUB_TOKEN }}@github.com/<HEALER_REPO>.git"
+      - name: Heal failed run
+        env:
+          HEALER_GITHUB_TOKEN: ${{ secrets.HEALER_GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          selfheal heal \
+            --repo "${{ github.repository }}" \
+            --run-id "${{ github.event.workflow_run.id }}"

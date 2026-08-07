@@ -1,0 +1,40 @@
+id: 09-config-yaml
+title: Broken workflow YAML (GitHub-side parse failure)
+category: config
+accept_categories: [config]
+root_cause_keywords:
+  - ["workflow", "yaml", "yml"]
+  - ["indentation", "syntax", "invalid", "parse", "mapping"]
+fixable: false      # GitHub-side failure — cannot be verified by local CI execution
+flaky: false
+synthetic_log:
+  step_name: Set up job
+  text: |
+    ##[error]Invalid workflow file: .github/workflows/ci.yml#L14
+    The workflow is not valid. .github/workflows/ci.yml (Line: 14, Col: 9): You have an error in your yaml syntax on line 14
+    (while parsing a block mapping
+      in ".github/workflows/ci.yml", line 12, column 7
+    did not find expected key
+      in ".github/workflows/ci.yml", line 14, column 9)
+    ##[error]Process completed with exit code 1.
+overlay:
+  .github/workflows/ci.yml: |
+    name: CI
+
+    on:
+      push:
+      pull_request:
+
+    jobs:
+      test:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: actions/checkout@v4
+          - uses: actions/setup-python@v5
+            with:
+                python-version: "3.12"
+              cache: pip
+          - name: Install dependencies
+            run: pip install -r requirements.txt
+          - name: Run tests
+            run: pytest -v

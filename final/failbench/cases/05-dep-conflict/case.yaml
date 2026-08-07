@@ -1,0 +1,14 @@
+id: 05-dep-conflict
+title: Dependency resolver conflict between pinned packages
+category: dependency
+accept_categories: [dependency]
+root_cause_keywords:
+  - ["urllib3", "conflict", "incompatible", "ResolutionImpossible", "resolve"]
+fixable: true
+flaky: false
+fix_must_touch: ["requirements.txt"]
+overlay:
+  requirements.txt: |
+    pytest==8.3.4
+    requests==2.32.3
+    urllib3==1.25.11

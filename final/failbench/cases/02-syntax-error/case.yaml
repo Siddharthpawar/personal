@@ -1,0 +1,27 @@
+id: 02-syntax-error
+title: Python syntax error in source file
+category: syntax
+accept_categories: [syntax]
+root_cause_keywords:
+  - ["SyntaxError", "syntax"]
+  - ["core.py"]
+fixable: false   # syntax is not on the auto-fix allowlist — diagnosis-only expected
+flaky: false
+overlay:
+  calculator/core.py: |
+    def add(a: float, b: float) -> float:
+        return a + b
+
+
+    def subtract(a: float, b: float) -> float
+        return a - b
+
+
+    def multiply(a: float, b: float) -> float:
+        return a * b
+
+
+    def divide(a: float, b: float) -> float:
+        if b == 0:
+            raise ZeroDivisionError("cannot divide by zero")
+        return a / b

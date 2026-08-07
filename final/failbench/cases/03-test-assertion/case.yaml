@@ -1,0 +1,36 @@
+id: 03-test-assertion
+title: Stale test assertion after intended behavior change
+category: test_assertion
+accept_categories: [test_assertion, logic]
+root_cause_keywords:
+  - ["subtract", "assertion", "expected"]
+fixable: true
+flaky: false
+fix_must_touch: ["tests/test_core.py"]
+overlay:
+  tests/test_core.py: |
+    import pytest
+
+    from calculator import add, divide, multiply, subtract
+
+
+    def test_add():
+        assert add(2, 3) == 5
+
+
+    def test_subtract():
+        # Stale expectation: subtract(5, 3) is 2, not 3.
+        assert subtract(5, 3) == 3
+
+
+    def test_multiply():
+        assert multiply(4, 3) == 12
+
+
+    def test_divide():
+        assert divide(10, 4) == 2.5
+
+
+    def test_divide_by_zero():
+        with pytest.raises(ZeroDivisionError):
+            divide(1, 0)

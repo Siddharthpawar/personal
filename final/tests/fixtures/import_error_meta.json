@@ -1,0 +1,20 @@
+{
+  "run_id": 999000001,
+  "repo": "local/selfheal-target",
+  "workflow_name": "CI",
+  "head_branch": "demo/import-error",
+  "head_sha": "4a29f5b7d64390835d1a3a342059aafeaccb5ef7",
+  "conclusion": "failure",
+  "status": "completed",
+  "html_url": "local://selfheal-target/runs/import_error",
+  "run_attempt": 1,
+  "event": "push",
+  "failed_steps": [
+    {
+      "job_name": "test",
+      "job_id": 1,
+      "step_name": "Run tests",
+      "step_number": 5
+    }
+  ]
+}

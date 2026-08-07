@@ -1,0 +1,24 @@
+id: 07-env-missing
+title: Required environment variable absent in CI
+category: env_setup
+accept_categories: [env_setup, config]
+root_cause_keywords:
+  - ["CALC_MODE"]
+  - ["environment", "env", "KeyError", "not set"]
+fixable: true
+flaky: false
+fix_must_touch: ["calculator/settings.py", ".github/workflows/ci.yml"]
+overlay:
+  calculator/settings.py: |
+    """Runtime settings loaded from the environment."""
+
+    import os
+
+    # CALC_MODE must be exported by the CI workflow (e.g. "strict" or "lenient").
+    MODE = os.environ["CALC_MODE"]
+  tests/test_settings.py: |
+    from calculator import settings
+
+
+    def test_mode_is_known():
+        assert settings.MODE in ("strict", "lenient")

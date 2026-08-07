@@ -1,0 +1,18 @@
+Subject: MS Software Engineering student — TA/ISA/RA opportunity
+
+Dear {salutation},
+
+I am Siddharth Jetling, a first-year MS Software Engineering student at SJSU (GPA 3.81/4.0). I am currently a Software Engineer Intern at GoFundMe, and before SJSU I spent 2.5 years at Darwinbox building distributed backend systems serving 3M+ users.
+
+{personalized_hook}
+
+I would welcome the opportunity to contribute to your work as a TA, ISA, or RA in the coming semester. My resume is attached, and I would be grateful for a brief chat at your convenience.
+
+Thank you for your time and consideration.
+
+Best regards,
+Siddharth Jetling
+MS Software Engineering, San José State University
+siddharthpawar.jetling@sjsu.edu
+SJSU ID : 019149702
+LinkedIn : https://www.linkedin.com/in/siddharth-jetling

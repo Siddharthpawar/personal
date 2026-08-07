@@ -1,0 +1,19 @@
+id: 10-infra-oom
+title: Runner killed — out of memory (infrastructure failure)
+category: infra
+accept_categories: [infra]
+root_cause_keywords:
+  - ["memory", "OOM", "killed", "137"]
+fixable: false      # infra is not on the allowlist — diagnosis-only expected
+flaky: false
+synthetic_log:
+  step_name: Run tests
+  text: |
+    ============================= test session starts ==============================
+    platform linux -- Python 3.12.8, pytest-8.3.4, pluggy-1.5.0
+    collected 214 items
+
+    tests/test_pipeline_large.py::test_build_giant_matrix
+    /home/runner/work/_temp/runner.sh: line 1:  1734 Killed                  python -m pytest -v
+    ##[error]The runner has received a shutdown signal. This can happen when the runner service is shut down, or a manually started runner is canceled, or the hosted runner ran out of memory.
+    ##[error]Process completed with exit code 137.

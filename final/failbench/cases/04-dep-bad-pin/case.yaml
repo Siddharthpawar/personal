@@ -1,0 +1,14 @@
+id: 04-dep-bad-pin
+title: Requirements pin a version that does not exist
+category: dependency
+accept_categories: [dependency]
+root_cause_keywords:
+  - ["99.99.99", "version"]
+  - ["pytest"]
+fixable: true
+flaky: false
+fix_must_touch: ["requirements.txt"]
+overlay:
+  requirements.txt: |
+    pytest==99.99.99
+    requests==2.32.3

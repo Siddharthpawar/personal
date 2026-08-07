@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+selfheal_audit/
+selfheal_memory.db
+failbench_results/
+.env

@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.claude/
+node_modules/
+*.db
+selfheal_audit/
+failbench_results/
+outbox_preview/
+sent_log.csv
+.git.bak/
